@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS roadtrip 1</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #dynamic-list { margin-top: 10px; padding: 0; }
+    #dynamic-list li { list-style: none; margin: 3px 0; }
+    .highlight { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>And who do we have here👀?</h1>
+
+  <input id="userInput" type="text" placeholder="Type your name">
+  <button id="greetBtn">Say Hi</button>
+  <p id="greeting"></p>
+
+  <hr>
+
+  <button id="checkAgeBtn">Check Age</button>
+  <p id="ageResult"></p>
+
+  <hr>
+
+  <button id="listBtn">Generate Number List</button>
+  <ul id="dynamic-list"></ul>
+
+  <hr>
+
+  <button id="toggleBtn">Toggle Message</button>
+  <p id="toggleMessage" style="display:none;">🎉 You just toggled me!</p>
+
+  <script>
+    // === VARIABLES & DATA TYPES ===
+    let username = "";
+    let age = 0;
+    let isAdult = false;
+
+    console.log("Initial username:", username);
+    console.log("Initial age:", age);
+    console.log("Initial isAdult:", isAdult);
+
+    // === FUNCTIONS ===
+    function greetUser(name) {
+      console.log("greetUser() called with:", name);
+      return "Hello, " + name + "! Welcome😏";
+    }
+
+    function checkAge(userAge) {
+      console.log("checkAge() called with:", userAge);
+      if (userAge >= 18) {
+        isAdult = true;
+        console.log("Result: Adult");
+        return "Here's your 🍺, on the house😜";
+      } else {
+        isAdult = false;
+        console.log("Result: Minor");
+        return "Time for bed kiddo🤗!";
+      }
+    }
+
+    // === EVENTS + DOM UPDATES ===
+    document.getElementById("greetBtn").addEventListener("click", function() {
+      username = document.getElementById("userInput").value;
+      console.log("Button clicked! username =", username);
+      document.getElementById("greeting").innerText = greetUser(username);
+    });
+
+    document.getElementById("checkAgeBtn").addEventListener("click", function() {
+      age = prompt("Enter your age:");
+      age = Number(age);
+      console.log("User entered age:", age);
+      document.getElementById("ageResult").innerText = checkAge(age);
+    });
+
+    // === LOOPS ===
+    document.getElementById("listBtn").addEventListener("click", function() {
+      let list = document.getElementById("dynamic-list");
+      list.innerHTML = "";
+      console.log("Generating number list...");
+      for (let i = 1; i <= 5; i++) {
+        console.log("Loop i =", i);
+        let li = document.createElement("li");
+        li.innerText = "Number " + i;
+        if (i % 2 === 0) {
+          li.classList.add("highlight");
+          console.log("Number", i, "is even → highlighted");
+        }
+        list.appendChild(li);
+      }
+    });
+
+    // === TOGGLE CONTENT ===
+    document.getElementById("toggleBtn").addEventListener("click", function() {
+      let msg = document.getElementById("toggleMessage");
+      console.log("Toggling message. Current display:", msg.style.display);
+      if (msg.style.display === "none") {
+        msg.style.display = "block";
+        console.log("Message shown.");
+      } else {
+        msg.style.display = "none";
+        console.log("Message hidden.");
+      }
+    });
+  </script>
+</body>
+</html>
